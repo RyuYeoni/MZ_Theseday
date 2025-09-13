@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:name=".MZApplication"
         android:allowBackup="true"
@@ -13,11 +15,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MZ"
         tools:targetApi="31">
-        <activity
-            android:name=".MainActivity"
-            android:exported="true"/>
+
+        <!-- 로그인 화면 -->
         <activity android:name=".ui.login.LoginActivity"
-            android:exported="true">
+            android:exported="true"/>
+
+        <!-- 메인 화면 -->
+        <activity android:name=".ui.MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -25,34 +29,23 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".ui.quiz.OldGenActivity"
-            android:exported="false" />
+        <!-- 퀴즈 기능 관련 화면들 -->
+        <activity android:name=".ui.quiz.OldGenActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.PostDetailActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.AllMemesActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.AllExploreActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.MZQuizIntroActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.MZQuizActivity" android:exported="false" />
+        <activity android:name=".ui.quiz.MZQuizResultActivity" android:exported="false" />
 
-        <activity
-            android:name=".ui.quiz.PostDetailActivity"
-            android:exported="false" />
+        <!-- 토론방 관련 화면 -->
+        <activity android:name=".ui.discussion.DiscussionDetailActivity"
+            android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".ui.discussion.DiscussionAddActivity"
+            android:windowSoftInputMode="adjustResize"/>
 
-        <activity
-            android:name=".ui.quiz.AllMemesActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.quiz.AllExploreActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.quiz.MZQuizIntroActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.quiz.MZQuizActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".ui.quiz.MZQuizResultActivity"
-            android:exported="false" />
+        <!-- 트렌드 화면 관련 추가 -->
+        <activity android:name=".ui.trend.CategoryDetailActivity" android:exported="false" />
 
     </application>
-
 </manifest>
